@@ -1,0 +1,29 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; background: #f8fafc; color: #1e293b; }
+
+.shell { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.card  { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px 32px; max-width: 420px; width: 100%; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; font-family: monospace; background: #dd003118; border: 1px solid #dd003144; color: #dd0031; }
+.avatar { width: 56px; height: 56px; border-radius: 50%; background: #dd0031; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 22px; font-weight: 700; margin: 16px auto 0; }
+
+h1  { font-size: 22px; font-weight: 700; color: #1e293b; margin: 16px 0 8px; }
+h2  { font-size: 18px; font-weight: 700; color: #1e293b; margin: 12px 0 4px; text-align: center; }
+p   { color: #64748b; font-size: 14px; line-height: 1.6; margin-bottom: 24px; }
+.center { text-align: center; }
+.email  { color: #64748b; font-size: 14px; margin-bottom: 20px; }
+
+button { width: 100%; padding: 10px 20px; border-radius: 8px; border: none; font-weight: 600; font-size: 14px; cursor: pointer; }
+.btn-primary  { background: #dd0031; color: #fff; }
+.btn-primary:hover  { background: #b8002a; }
+.btn-danger   { background: #ef4444; color: #fff; margin-top: 20px; }
+.btn-danger:hover   { background: #dc2626; }
+
+.claims { border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; font-size: 12px; margin-bottom: 8px; }
+.claim-row { display: flex; gap: 12px; padding: 8px 12px; background: #fff; border-top: 1px solid #e2e8f0; }
+.claim-row:first-child { border-top: none; }
+.claim-row:nth-child(even) { background: #f8fafc; }
+.claim-key { color: #94a3b8; font-family: monospace; min-width: 80px; flex-shrink: 0; }
+.claim-val { color: #334155; font-family: monospace; word-break: break-all; }
+
+.status-dot { width: 12px; height: 12px; border-radius: 50%; margin: 0 auto 16px; }
+.status-dot.yellow { background: #f59e0b; box-shadow: 0 0 0 4px #f59e0b33; }

@@ -1,0 +1,14 @@
+{
+  "name": "okta-express-demo",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@okta/oidc-middleware": "^4.4.0",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1"
+  }
+}

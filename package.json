@@ -1,0 +1,42 @@
+{
+  "name": "okta-sdk-explorer",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n config,portal,react,vue,angular,express -c green,blue,cyan,lime,red,yellow \"npm run dev:config\" \"npm run dev:portal\" \"npm run dev:react\" \"npm run dev:vue\" \"npm run dev:angular\" \"npm run dev:express\"",
+    "dev:portal":  "vite",
+    "dev:config":  "node sdk-apps/config-server/server.js",
+    "dev:react":   "cd sdk-apps/react-demo && npm run dev",
+    "dev:vue":     "cd sdk-apps/vue-demo && npm run dev",
+    "dev:angular": "cd sdk-apps/angular-demo && npx ng serve --port 4200 --disable-host-check",
+    "dev:express": "cd sdk-apps/express-demo && node server.js",
+    "install:all": "npm install && cd sdk-apps/react-demo && npm install && cd ../vue-demo && npm install && cd ../angular-demo && npm install && cd ../express-demo && npm install",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@okta/okta-auth-js": "^7.9.1",
+    "@okta/okta-react": "^6.9.0",
+    "@okta/okta-signin-widget": "^7.25.0",
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.1",
+    "react-syntax-highlighter": "^15.6.1",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@types/react-syntax-highlighter": "^15.5.13",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.2",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}
