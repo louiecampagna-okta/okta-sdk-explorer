@@ -85,13 +85,19 @@ function profilePage(userinfo) {
 const appInstance = express()
 let server = null
 
+const SDK_ID = 'nodejs-express'
+
 async function fetchConfig() {
   try {
-    return await fetch(CONFIG_URL + '/config').then(r => r.json())
+    // Fetch only this SDK's config from the namespaced endpoint
+    return await fetch(`${CONFIG_URL}/config/${SDK_ID}`).then(r => r.json())
   } catch {
-    // Fall back to config file
+    // Fall back to the config file and read this SDK's slice
     if (fs.existsSync(CONFIG_FILE)) {
-      try { return JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8')) } catch {}
+      try {
+        const saved = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'))
+        return saved[SDK_ID] ?? {}
+      } catch {}
     }
     return {}
   }
@@ -225,7 +231,7 @@ function startPolling(startConfig) {
   const check = async () => {
     if (restarting) return
     try {
-      const cfg = await fetch(`${CONFIG_URL}/config`).then(r => r.json())
+      const cfg = await fetch(`${CONFIG_URL}/config/${SDK_ID}`).then(r => r.json())
       const hasCredentials = cfg.oktaDomain && cfg.clientId && cfg.clientSecret
       if (hasCredentials && JSON.stringify(cfg) !== startStr) doRestart()
     } catch { /* config server temporarily unavailable — keep polling */ }

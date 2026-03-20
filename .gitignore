@@ -9,6 +9,12 @@ dist/
 # Claude Code local settings
 .claude/
 
+# SSH keys — should live in ~/.ssh/, not the project root
+*.pub
+louie
+id_rsa
+id_ed25519
+
 # Saved Okta credentials — never commit this
 okta-config.json
 

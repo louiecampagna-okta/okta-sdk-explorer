@@ -13,19 +13,22 @@ interface OktaConfig {
   scopes?: string[]
 }
 
-/* ── Config via SSE ────────────────────────────────────────────────────── */
+const SDK_ID = 'okta-react'
+
+/* ── Config via SDK-specific endpoint + SSE ─────────────────────────────── */
 function useRemoteConfig() {
   const [cfg, setCfg] = useState<OktaConfig | null>(null)
 
   useEffect(() => {
-    fetch(`${CONFIG_URL}/config`)
+    fetch(`${CONFIG_URL}/config/${SDK_ID}`)
       .then(r => r.json())
       .then(setCfg)
       .catch(() => setCfg({}))
 
     const es = new EventSource(`${CONFIG_URL}/config/stream`)
-    es.onmessage = e => setCfg(JSON.parse(e.data))
-    es.onerror = () => {} // suppress noise
+    // SSE broadcasts the full namespaced config — read only this SDK's slice
+    es.onmessage = e => setCfg((JSON.parse(e.data) as Record<string, OktaConfig>)[SDK_ID] ?? {})
+    es.onerror = () => {}
     return () => es.close()
   }, [])
 

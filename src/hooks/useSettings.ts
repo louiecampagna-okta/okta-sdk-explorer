@@ -28,13 +28,13 @@ function withIssuer(config: Partial<OktaConfig>): Partial<OktaConfig> {
   return config
 }
 
-/** POST merged config to the shared config server (best-effort, non-blocking) */
-async function syncToConfigServer(merged: Partial<OktaConfig>) {
+/** POST this SDK's config to its own namespace in the config server (best-effort) */
+async function syncToConfigServer(sdkId: string, sdkConfig: Partial<OktaConfig>) {
   try {
     await fetch(`${CONFIG_SERVER}/config`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(merged),
+      body: JSON.stringify({ sdkId, ...sdkConfig }),
     })
   } catch {
     // Config server may not be running — silently ignore
@@ -65,8 +65,8 @@ const useStore = create<Store>()(
           },
         }))
 
-        // Broadcast to all running SDK apps via the config server
-        syncToConfigServer(config)
+        // Store this SDK's config in its own namespace on the config server
+        syncToConfigServer(sdkId, config)
       },
 
       clear: (sdkId) =>

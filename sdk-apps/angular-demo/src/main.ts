@@ -21,9 +21,10 @@ async function bootstrap() {
   // Fetch config BEFORE bootstrapping so Angular DI receives real values.
   // Using APP_INITIALIZER doesn't work because Angular resolves provider
   // factories (including OKTA_CONFIG) before initializers run.
+  const SDK_ID = 'okta-angular'
   let cfg: OktaCfg = {}
   try {
-    cfg = await fetch(`${CONFIG_URL}/config`).then(r => r.json())
+    cfg = await fetch(`${CONFIG_URL}/config/${SDK_ID}`).then(r => r.json())
   } catch { /* config server not running — stay unconfigured */ }
 
   const isConfigured = !!(cfg.oktaDomain && cfg.clientId)
